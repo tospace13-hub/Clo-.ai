@@ -12,6 +12,9 @@ Work order 001 (MacBook, narrowed) still asks for three real CORDIS results page
 
 ## Round log (newest first)
 
+- 2026-12-01 · roadmap board copy and paste · finished — copy, cut, paste and duplicate for
+  cards and notes (Ctrl or Cmd + C, X, V, D) and Alt-drag to leave a copy behind; checked
+  in a browser; 367 tests.
 - 2026-11-27 · roadmap board horizons · finished — the team set the horizons to 6 months,
   18 months and 3 years (beside "in place today"), replacing the toolkit's 1, 2–5 and 5–10
   years on the board, in "About us" and in the summary; 367 tests.

@@ -186,7 +186,7 @@ dialog p { margin: 0; line-height: 1.5; color: var(--muted); }
         <button class="btn" id="z-fit" type="button">Fit</button>
       </div>
       <div class="float" id="tools">
-        <span class="lbl">Add a note</span>
+        <span class="lbl" title="Copy: Ctrl or Cmd + C. Paste: Ctrl or Cmd + V. Duplicate: Ctrl or Cmd + D, or hold Alt while dragging.">Add a note</span>
         <button class="nbtn" style="background:var(--note-today)" data-kind="today" type="button">What we do today</button>
         <button class="nbtn" style="background:var(--note-idea)" data-kind="idea" type="button">Idea for the future</button>
         <button class="nbtn" style="background:var(--note-question)" data-kind="question" type="button">Question</button>
@@ -366,6 +366,13 @@ dialog p { margin: 0; line-height: 1.5; color: var(--muted); }
     if (focus) { var ta = layer.lastChild.querySelector('textarea'); if (ta) ta.focus(); }
     return it;
   }
+  function cloneItem(it, x, y) { var c = JSON.parse(JSON.stringify(it)); c.id = uid(); c.x = Math.round(x); c.y = Math.round(y); return c; }
+  /* Copy and paste stay inside the board: the copied card or note is kept here, not on the system clipboard. */
+  var clip = null, clipN = 0, hover = null;
+  function pasteClip() { if (!clip) return; clipN++;
+    var x = clip.x + 24 * clipN, y = clip.y + 24 * clipN;
+    if (hover) { var p = toWorld(hover.x, hover.y); x = p.x - 100; y = p.y - 40; }
+    var c = cloneItem(clip, x, y); delete c.id; addItem(c); }
   function viewCentre() { var r = viewport.getBoundingClientRect(), p = toWorld(r.left + r.width / 2, r.top + r.height / 2), n = state.items.length % 6; return { x: p.x - 100 + n * 24, y: p.y - 60 + n * 24 }; }
 
   function startItemDrag(e, it, el) {
@@ -375,7 +382,9 @@ dialog p { margin: 0; line-height: 1.5; color: var(--muted); }
     e.stopPropagation();
     var sx = e.clientX, sy = e.clientY, ox = it.x, oy = it.y, moved = false;
     el.setPointerCapture(e.pointerId);
-    function mv(ev) { var dx = (ev.clientX - sx) / view.k, dy = (ev.clientY - sy) / view.k; if (!moved && Math.abs(dx) + Math.abs(dy) < 4 / view.k) return; moved = true; it.x = Math.round(ox + dx); it.y = Math.round(oy + dy); el.style.left = it.x + 'px'; el.style.top = it.y + 'px'; }
+    function mv(ev) { var dx = (ev.clientX - sx) / view.k, dy = (ev.clientY - sy) / view.k; if (!moved && Math.abs(dx) + Math.abs(dy) < 4 / view.k) return;
+      if (!moved && e.altKey) { var twin = cloneItem(it, ox, oy); state.items.splice(state.items.indexOf(it), 0, twin); layer.insertBefore(itemEl(twin), el); } /* Alt-drag: a copy stays behind */
+      moved = true; it.x = Math.round(ox + dx); it.y = Math.round(oy + dy); el.style.left = it.x + 'px'; el.style.top = it.y + 'px'; }
     function up() { el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up);
       if (moved) { state.items.splice(state.items.indexOf(it), 1); state.items.push(it); layer.appendChild(el); commit(); if (it.type === 'card' && !$('detail').hidden) openDetail(BY_ID[it.card], it); }
       else if (it.type === 'card') openDetail(BY_ID[it.card], it); }
@@ -397,6 +406,8 @@ dialog p { margin: 0; line-height: 1.5; color: var(--muted); }
     if (ids.length === 2) { var a = pts[ids[0]], b = pts[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y), r = viewport.getBoundingClientRect();
       if (pinch) zoomAt((a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top, d / pinch); pinch = d; }
   });
+  viewport.addEventListener('pointermove', function (e) { hover = e.target.closest('.float') ? null : { x: e.clientX, y: e.clientY }; });
+  viewport.addEventListener('pointerleave', function () { hover = null; });
   function endPt(e) { delete pts[e.pointerId]; pinch = 0; if (!Object.keys(pts).length) viewport.classList.remove('panning'); }
   viewport.addEventListener('pointerup', endPt); viewport.addEventListener('pointercancel', endPt);
   viewport.addEventListener('wheel', function (e) { if (e.target.tagName === 'TEXTAREA') return; e.preventDefault(); var r = viewport.getBoundingClientRect(); zoomAt(e.clientX - r.left, e.clientY - r.top, Math.exp(-e.deltaY * .0015)); }, { passive: false });
@@ -406,6 +417,11 @@ dialog p { margin: 0; line-height: 1.5; color: var(--muted); }
     var t = e.target.tagName; if (t === 'INPUT' || t === 'TEXTAREA' || document.querySelector('dialog[open]')) return;
     if ((e.key === 'Delete' || e.key === 'Backspace') && sel) { e.preventDefault(); removeItem(sel); }
     if (e.key === 'Escape') { closeDetail(); select(null); }
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && !String(window.getSelection()).length) { var k = e.key.toLowerCase(), cur = sel && find(sel);
+      if (k === 'c' && cur) { clip = JSON.parse(JSON.stringify(cur)); clipN = 0; e.preventDefault(); }
+      if (k === 'x' && cur) { clip = JSON.parse(JSON.stringify(cur)); clipN = -1; e.preventDefault(); removeItem(cur.id); }
+      if (k === 'v' && clip) { e.preventDefault(); pasteClip(); }
+      if (k === 'd' && cur) { e.preventDefault(); addItem({ type: cur.type, card: cur.card, kind: cur.kind, note: cur.note, text: cur.text, x: cur.x + 24, y: cur.y + 24 }); } }
   });
   Array.prototype.forEach.call(document.querySelectorAll('#tools .nbtn'), function (b) {
     b.onclick = function () { var p = viewCentre(); addItem({ type: 'note', kind: b.dataset.kind, x: Math.round(p.x), y: Math.round(p.y), text: '' }, true); };

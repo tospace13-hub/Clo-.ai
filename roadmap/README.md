@@ -15,6 +15,9 @@ static page (GitHub Pages works).
   is heading for.
 - **Notes** in three colours, as the manual recommends: what we do today, an idea for the
   future, a question. Each card can also carry a short note of the company's own.
+- **Copy and paste**: select a card or note, then Ctrl or Cmd + C and V (it lands under the
+  pointer), X to cut, D to duplicate. Hold Alt while dragging to leave a copy behind. The
+  copy stays inside the board; it does not use the system clipboard.
 - **About us** holds the toolkit's project description: offer, locations, what makes us
   different, strategic priorities, goals per horizon.
 - **Summary** turns the board into plain text, horizon by horizon.
