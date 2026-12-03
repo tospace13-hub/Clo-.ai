@@ -84,8 +84,9 @@ habits that earned it, so later rounds repeat them. Newest first.
 
 ## In progress
 
-Sprint 4, the rest. Steps: (1) `matching.py` + `cloe match` — in progress; (2) `tonecheck.py`
-+ `tone-check` / `tone-report`; (3) formats `sms`, `email_first`, `email_reply`, `intro`,
+Sprint 4, the rest. Steps: (1) `matching.py` + `cloe match` — done, tested; (2) `tonecheck.py`
++ `tone-check` / `tone-report` — built, tests in progress; (3) formats (built, tests in
+progress) `sms`, `email_first`, `email_reply`, `intro`,
 `digest`, `colleague_ask`, `colleague_intro`; (4) Definition of Done + hand-off.
 
 ## Done

@@ -372,6 +372,18 @@ MIGRATIONS: list[str] = [
     ALTER TABLE message ADD COLUMN sent_via TEXT;
     CREATE INDEX message_format ON message(person_id, format, status);
     """,
+    # 11 — Sprint 4, the rest: a match carries the format the judge picked; a message
+    # carries what it is about (`ref`: "match:7", "colleague_link:3", "reply:12"), the second
+    # addressee of an introduction (deleted with either person), and the model tone check
+    # with the content hash it was made on (a changed body needs a new check).
+    """
+    ALTER TABLE match ADD COLUMN format TEXT;
+    ALTER TABLE message ADD COLUMN ref TEXT;
+    ALTER TABLE message ADD COLUMN other_person_id INTEGER REFERENCES person(id)
+        ON DELETE CASCADE;
+    ALTER TABLE message ADD COLUMN tone_json TEXT;
+    ALTER TABLE message ADD COLUMN tone_sha256 TEXT;
+    """,
 ]
 
 # Events carry ids and hashes, never bodies (sprint.md → Security → principle 11).

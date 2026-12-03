@@ -17,6 +17,7 @@ from cloe import config, db, persona
 
 COMMAND_MODULES: tuple[str, ...] = ("cloe.cmd_network", "cloe.cmd_library",
                                     "cloe.cmd_orchestrate", "cloe.cmd_research", "cloe.cmd_compose",
+                                    "cloe.cmd_match",
                                     "cloe.cmd_secrets")
 
 OPTIONAL_EXTRAS = {

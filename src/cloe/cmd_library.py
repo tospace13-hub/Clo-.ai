@@ -180,10 +180,13 @@ def cmd_workorder_ingest(args: argparse.Namespace, settings: config.Settings) ->
             "orchestrate-proposal" if "orchestrate-proposal" in order.name else
             "classify-needs" if "classify-needs" in order.name else
             "draft-batch" if "draft-batch" in order.name else
+            "match-batch" if "match-batch" in order.name else
+            "tone-check" if "tone-check" in order.name else
             "research" if "-research-" in order.name else None)
     if kind is None:
         return _err(f"{order.name}: only funding-batch, orchestrate-proposal, classify-needs, "
-                    "draft-batch and research work orders can be ingested")
+                    "draft-batch, match-batch, tone-check and research work orders can be "
+                    "ingested")
     result = Path(args.result) if args.result else workorders.result_path(order)
     if not result.is_file():
         return _err(f"no result at {result}")
@@ -198,6 +201,25 @@ def cmd_workorder_ingest(args: argparse.Namespace, settings: config.Settings) ->
         print(f"OK   work order {args.number}: {counts['classified']} needs classified, "
               f"{counts['flagged']} flagged as instruction-like, {counts['skipped']} skipped "
               "(unknown, or no longer open)")
+        return 0
+    if kind in ("match-batch", "tone-check"):
+        try:
+            counts = (workorders.ingest_match_order if kind == "match-batch" else
+                      workorders.ingest_tone_order)(conn, args.number, order, result)
+        except ValueError as exc:
+            return _err(f"{result.name}: {exc}")
+        finally:
+            conn.close()
+        if kind == "match-batch":
+            print(f"OK   work order {args.number}: {counts['proposed']} matches proposed, "
+                  f"{counts['below']} below the minimum score, {counts['dropped']} dropped by "
+                  f"the checks, {counts['skipped']} companies skipped")
+            print("     next: uv run cloe match list")
+        else:
+            print(f"OK   work order {args.number}: {counts['passed']} drafts passed the tone "
+                  f"check, {counts['blocked']} blocked, {counts['skipped']} skipped (unknown, "
+                  "or changed since)")
+            print("     next: uv run cloe drafts review")
         return 0
     if kind == "draft-batch":
         try:
