@@ -12,6 +12,8 @@ Work order 001 (MacBook, narrowed) still asks for three real CORDIS results page
 
 ## Round log (newest first)
 
+- 2026-12-03 · status check · finished — read-only look at what is next; nothing changed.
+  364 tests pass (the cloud needs `uv sync --all-extras` first, or 34 tests fail or error).
 - 2026-11-19 · keychain · finished — settings and secrets can live in the macOS Keychain
   (`cloe secrets`); the MacBook is installed (356 tests passed there); 364 tests.
 - 2026-11-19 · sprint 4 (Monday scope) · finished — `cloe draft welcome|invite|data_drop`
