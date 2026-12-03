@@ -890,7 +890,7 @@ cloud sessions (CONTEXT §G), so the live TELL check runs on the MacBook.
     it blocks wrongly (the Sprint 4 hand-off that could not be measured in the cloud).
 38. **The CRM and consent (team):** the CRM holds contacts the team met; Cloé only writes
     to people with a recorded yes (join form, or `cloe consent set` with evidence). Does a
-    CRM contact count as a yes for follow-up, and with what evidence? 10 of the 17 core
+    CRM contact count as a yes for follow-up, and with what evidence? 11 of the 17 core
     organisations have no contact at all yet.
 39. **`tospace13-hub/TOS-CRM` is public and empty.** The CRM's code is private under
     Troy's account, and its `config.json` carries the MacBook's tailnet address. Decide

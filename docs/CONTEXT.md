@@ -304,7 +304,7 @@ Seen on the MacBook on 2026-12-03 (read-only). Nothing personal is copied here.
   Semiconductors). `type = 'additional'` is the beta wave: 43 organisations on 2026-12-03,
   some of them single people. Production is the rest of TELL.
 - **Contacts:** `contacts(org_id, name, role, email, phone, categories, notes,
-  do_not_contact, optout_channels)`. On 2026-12-03, 10 of the 17 core organisations had no
+  do_not_contact, optout_channels)`. On 2026-12-03, 11 of the 17 core organisations had no
   contact yet.
 - **API for Cloé** (`/api/v1`, bearer token in the Mac's keychain, service `tos13-crm`,
   account `cloe-api-token`; the address is in the CRM's `config.json`, a tailnet address,
