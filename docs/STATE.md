@@ -13,6 +13,10 @@ Work order 001 (MacBook, narrowed) still asks for three real CORDIS results page
 
 ## Round log (newest first)
 
+- 2026-12-03 · MacBook · first real data: join form (3 responses), TELL export (11,188
+  rows → 10,936 companies, 3,045 people, no consent from TELL), M-DPP projects (2,530).
+  Work order 002: 1 need classified. Work order 003: 20 project-page cards, no documents
+  (open question 40).
 - 2026-12-03 · MacBook · merged `claude/friendly-goldberg-nbazg2` into `main`; database
   at schema 11; canary moved to the Keychain. CONTEXT §J and questions 31, 38 and 39 cut
   back: the CRM's internals don't belong in a public repository (kept in the git-ignored
@@ -899,4 +903,15 @@ cloud sessions (CONTEXT §G), so the live TELL check runs on the MacBook.
 39. **`tospace13-hub/TOS-CRM` is public and empty.** The CRM's code is kept privately
     elsewhere. Decide whether the organisation's repository should be private before
     anything is pushed there.
-
+40. **Deliverables can't be fetched (work order 003, 2026-12-03).** The CORDIS results
+    pages load and `cordis.parse_results` finds the links (1 to 48 per project), but every
+    deliverable sits on `ec.europa.eu/research/participants/documents/downloadPublic`,
+    which that site's robots.txt disallows, so the guarded fetcher refuses all of them.
+    The first link on every results page is the project's own DOI (`doi.org/10.3030/<id>`),
+    which resolves to the CORDIS project page, not to a document. Zenodo serves its PDFs
+    as `application/octet-stream` twice in one header, which the fetcher also refuses;
+    nature.com needs more than 3 redirects and pubs.rsc.org answers 403. Result: 0
+    documents for 20 projects. Team to decide: card project pages only, have a person
+    download chosen deliverables by hand, or ask the EC whether the download address may
+    be fetched. For the next session: skip the `10.3030/` DOI in `parse_results`, and
+    accept a repeated octet-stream header when the bytes start with `%PDF-`.
