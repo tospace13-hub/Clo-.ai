@@ -13,6 +13,8 @@ Work order 001 (MacBook, narrowed) still asks for three real CORDIS results page
 
 ## Round log (newest first)
 
+- 2026-12-03 · MacBook · the M-DPP checkout is `~/Projects/MDPP_Website` on this machine
+  (`CLOE_MDPP_DIR`); MACBOOK.md updated.
 - 2026-12-03 · MacBook · first real data: join form (3 responses), TELL export (11,188
   rows → 10,936 companies, 3,045 people, no consent from TELL), M-DPP projects (2,530).
   Work order 002: 1 need classified. Work order 003: 20 project-page cards, no documents

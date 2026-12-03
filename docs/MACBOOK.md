@@ -48,7 +48,7 @@ git clone https://github.com/tospace13-hub/Clo-.ai ~/Clo-.ai && cd ~/Clo-.ai
 uv sync --all-extras
 cp .env.example .env
 git config core.hooksPath .githooks     # pre-commit: STATE.md staged, ruff, pytest
-git clone https://github.com/MDPP-ops/MDPP_Website ~/MDPP_Website   # the research-funding data
+git clone https://github.com/MDPP-ops/MDPP_Website ~/Projects/MDPP_Website   # the research-funding data
 uv run cloe init
 ```
 
@@ -63,7 +63,7 @@ Then fill in `.env` (it is never committed; `chmod 600 .env`):
 | `CLOE_MAX_MSGS_PER_PERSON_PER_14D` | `1` | at most one message per person per 14 days |
 | `CLOE_SEND` | `0` | stays 0 until launch |
 | `CLOE_FAKE` | `0` | `1` only for dry runs |
-| `CLOE_MDPP_DIR` | `~/MDPP_Website` | `cloe scrape funding` |
+| `CLOE_MDPP_DIR` | `~/Projects/MDPP_Website` | `cloe scrape funding` |
 | `CLOE_JOINFORM_SHEET_ID`, `GOOGLE_SERVICE_ACCOUNT_FILE` | the sheet id, and the path to the service account key (outside the repo) | reading the join form directly (open question 8) |
 
 **No API costs:** with `ANTHROPIC_API_KEY` empty, every AI job (library cards, needs,
@@ -126,7 +126,7 @@ until Chloe records consent (`cloe consent set … --evidence "…"`).
 **c. The research library** (M-DPP's 2,530 Dutch textile research projects):
 
 ```sh
-cd ~/MDPP_Website && git pull && cd -
+cd ~/Projects/MDPP_Website && git pull && cd -
 uv run cloe scrape funding --max-projects 20         # no key: a work order (step 4)
 ```
 
