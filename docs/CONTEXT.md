@@ -285,3 +285,38 @@ in for that company. Do not re-research; add a source by adding a `Register`.
   export.arxiv.org. The parsers were written from the formats' documentation and tested on
   hand-written fixtures (`tests/fixtures/site/README.md`); the MacBook runs them live and
   saves the real responses over the fixtures.
+
+## J. The TOS13 partner CRM (cohorts, contact rules, the record of what Cloé does)
+
+Seen on the MacBook on 2026-12-03 (read-only). Nothing personal is copied here.
+
+- **Where:** `~/Projects/tos13-crm` on the team's MacBook: one `app.py`, SQLite at
+  `data/crm.db` (never in git), started at login. Its code is in a **private** GitHub
+  repository under Troy's account; `tospace13-hub/TOS-CRM` exists, is public and is empty.
+  Read its `README.md`, `API.md` and `DECISIONS.md` there before building on it. On the same
+  machine Cloé's checkout is `~/Projects/Clo-.ai`.
+- **Cohorts:** table `orgs(id, name UNIQUE, type, website, notes, do_not_contact,
+  dnc_reason, optout_channels, archived, …)`. `type = 'core'` is the alpha wave: the 17
+  consortium organisations, seeded from `seed/partners.yml` (the same list as the
+  space13.to footer: TU/e, HvA, Saxion, ArtEZ, TextielMuseum and TextielLab Tilburg,
+  TextielCampus Tilburg, Vlisco, EnhanceThat, Vodde, Fashion Tech Farm, Modint, Hollanders
+  Printing Solutions, NewTexEco, Stichting TexPlus, United Repair Centre, VNYX, NXP
+  Semiconductors). `type = 'additional'` is the beta wave: 43 organisations on 2026-12-03,
+  some of them single people. Production is the rest of TELL.
+- **Contacts:** `contacts(org_id, name, role, email, phone, categories, notes,
+  do_not_contact, optout_channels)`. On 2026-12-03, 10 of the 17 core organisations had no
+  contact yet.
+- **API for Cloé** (`/api/v1`, bearer token in the Mac's keychain, service `tos13-crm`,
+  account `cloe-api-token`; the address is in the CRM's `config.json`, a tailnet address,
+  so it is reachable from the MacBook and not from the cloud):
+  `GET /partners?type=core|additional`, `GET /partners/{id}`, `GET /contacts?…`,
+  `GET /can-contact?contact_id=|partner_id=&channel=` → `{allowed, reasons}`,
+  `POST /messages` (log every message sent or received; `external_id` makes it safe to
+  repeat), `POST /needs-human`, `POST /pause` (on only). Channels: `meeting call email
+  whatsapp other`. Everything written with the token is stored as "Cloé (AI)".
+- **The CRM's rule for Cloé:** ask `can-contact` before sending, send only if `allowed`,
+  then log the message. That sits beside Cloé's own gates (consent, approval, the 14-day
+  cap); neither replaces the other.
+- Reading the database while the service runs: open it with `?immutable=1`; a plain
+  read-only open fails when the session may not write next to the file.
+
