@@ -11,3 +11,4 @@ docs/workorders/*.result.json
 docs/workorders/*.private.md
 docs/workorders/*.private.json
 .DS_Store
+docs/*.private.md

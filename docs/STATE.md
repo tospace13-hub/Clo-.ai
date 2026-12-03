@@ -8,13 +8,17 @@ to "Laurels" with the habits that earned it.
 
 **Next sprint:** the team's brief of 2026-12-03 ("Team brief" below: check TELL, link
 companies to research projects, cohorts alpha → beta → production), then 5. Sprint 4 is
-done. Branch: `claude/friendly-goldberg-nbazg2` (not yet merged into `main`).
+done. Branch: `claude/friendly-goldberg-nbazg2` (merged into `main` on 2026-12-03).
 Work order 001 (MacBook, narrowed) still asks for three real CORDIS results pages; see open question 13.
 
 ## Round log (newest first)
 
+- 2026-12-03 · MacBook · merged `claude/friendly-goldberg-nbazg2` into `main`; database
+  at schema 11; canary moved to the Keychain. CONTEXT §J and questions 31, 38 and 39 cut
+  back: the CRM's internals don't belong in a public repository (kept in the git-ignored
+  `docs/CONTEXT.private.md` on the MacBook).
 - 2026-12-03 · CRM look · finished — the cohorts are in the team's CRM on the MacBook
-  (CONTEXT §J): 17 core, 43 additional. Read-only; no code changed.
+  (CONTEXT §J). Read-only; no code changed.
 - 2026-12-03 · sprint 4 (the rest) · finished — `cloe match`, the model tone check
   (`tone-check`, `tone-report`), the formats email_first, sms, email_reply, intro, digest,
   colleague_ask, colleague_intro, each with a work-order twin; 397 tests. The team's new
@@ -863,10 +867,10 @@ cloud sessions (CONTEXT §G), so the live TELL check runs on the MacBook.
 30. **MacBook:** run `uv run cloe secrets move` once and confirm `uv run cloe doctor`
     shows "macOS Keychain: N settings there" (the Keychain code was tested with a stand-in
     only). If macOS asks to allow access, choose Always Allow.
-31. ~~Cohorts~~ — answered 2026-12-03: the team's CRM (`orgs.type`: `core` = alpha, 17
-    organisations; `additional` = beta, 43). See CONTEXT §J. Still to build: `cloe ingest
-    crm` (cohort on `company`, the CRM's do-not-contact and opt-outs), the `can-contact`
-    check before a draft is approved, and logging sent messages to the CRM.
+31. ~~Cohorts~~ — answered 2026-12-03: the team's CRM (*core* = alpha, *additional* =
+    beta). See CONTEXT §J. Still to build: `cloe ingest crm` (cohort on `company`, the
+    CRM's do-not-contact and opt-outs), the CRM's contact check before a draft is
+    approved, and logging sent messages to the CRM.
 32. **Writing to people who didn't register (team, with privacy@space13.to):** the brief
     wants more people per company talking to Cloé, and all 11,000+ TELL companies
     contacted in production. Today Cloé only writes to a person with a recorded yes, and
@@ -890,10 +894,9 @@ cloud sessions (CONTEXT §G), so the live TELL check runs on the MacBook.
     it blocks wrongly (the Sprint 4 hand-off that could not be measured in the cloud).
 38. **The CRM and consent (team):** the CRM holds contacts the team met; Cloé only writes
     to people with a recorded yes (join form, or `cloe consent set` with evidence). Does a
-    CRM contact count as a yes for follow-up, and with what evidence? 11 of the 17 core
-    organisations have no contact at all yet.
-39. **`tospace13-hub/TOS-CRM` is public and empty.** The CRM's code is private under
-    Troy's account, and its `config.json` carries the MacBook's tailnet address. Decide
-    whether the organisation's repository should be private before anything is pushed
-    there.
+    CRM contact count as a yes for follow-up, and with what evidence? Several core
+    organisations have no contact yet.
+39. **`tospace13-hub/TOS-CRM` is public and empty.** The CRM's code is kept privately
+    elsewhere. Decide whether the organisation's repository should be private before
+    anything is pushed there.
 
