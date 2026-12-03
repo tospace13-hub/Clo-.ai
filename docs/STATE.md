@@ -6,13 +6,17 @@ round-log line to `finished` or `stopped` when you stop. The pre-commit hook (Sp
 refuses any commit that doesn't touch this file. When the team praises the work, add it
 to "Laurels" with the habits that earned it.
 
-**Next sprint:** 4, the rest (match step, model tone check, other formats; the Monday
-scope is done), then 5. Branch: `main`.
+**Next sprint:** the team's brief of 2026-12-03 ("Team brief" below: check TELL, link
+companies to research projects, cohorts alpha → beta → production), then 5. Sprint 4 is
+done. Branch: `claude/friendly-goldberg-nbazg2` (not yet merged into `main`).
 Work order 001 (MacBook, narrowed) still asks for three real CORDIS results pages; see open question 13.
 
 ## Round log (newest first)
 
-- 2026-12-03 · sprint 4 (the rest) · started — match step, model tone check, other formats.
+- 2026-12-03 · sprint 4 (the rest) · finished — `cloe match`, the model tone check
+  (`tone-check`, `tone-report`), the formats email_first, sms, email_reply, intro, digest,
+  colleague_ask, colleague_intro, each with a work-order twin; 397 tests. The team's new
+  brief is recorded under "Team brief".
 - 2026-12-03 · status check · finished — read-only look at what is next; nothing changed.
   364 tests pass (the cloud needs `uv sync --all-extras` first, or 34 tests fail or error).
 - 2026-11-19 · keychain · finished — settings and secrets can live in the macOS Keychain
@@ -84,13 +88,109 @@ habits that earned it, so later rounds repeat them. Newest first.
 
 ## In progress
 
-Sprint 4, the rest. Steps: (1) `matching.py` + `cloe match` — done, tested; (2) `tonecheck.py`
-+ `tone-check` / `tone-report` — built, tests in progress; (3) formats (built, tests in
-progress) `sms`, `email_first`, `email_reply`, `intro`,
-`digest`, `colleague_ask`, `colleague_intro`; (4) Definition of Done + hand-off.
+(none — Sprint 4 is done.)
+
+## Team brief, 2026-12-03 (the next weeks; not built yet)
+
+What the team asked for, in their order, and what Cloé already has for it.
+
+1. **Contact every company in three waves:** the *core* companies (alpha test), then the
+   *adjunct partners* (beta), then the remaining 11,000+ Dutch companies in TELL
+   (production). *Missing:* a cohort on `company` and a way to load it (open question 31).
+2. **First, check that TELL is right** for the core companies. *Has:* `cloe research`
+   (KvK first, the company's own site, 50 sources) and TELL's `/contribute/` form for
+   proposing edits. *Missing:* a per-company "TELL says / sources say" comparison.
+3. **Which research projects each company was in.** *Has:* 2,530 projects with their Dutch
+   organisations (`project.nl_orgs_json`); `research.loaded_mentions` already finds a
+   company among them by name. *Missing:* a stored company ↔ project link with role, and
+   the project's other partners (schools, companies) as first-class rows to recommend.
+4. **Everything public about the company** as secondary sources next to TELL's primary
+   data: news, registers, court decisions, older versions of their site. *Has:* the
+   Sprint 3 catalogue (rechtspraak.nl, insolvency register, Staatscourant, press, Wayback).
+   No live run has happened yet (open question 26).
+5. **Derogatory or shaming information is kept, never confirmed or used.** *Missing:* a
+   `sensitive` flag on facts and mentions that keeps them in the knowledge base and the
+   internal profile and out of every writer's input, as `instruction_like` does now.
+6. **Get more people from each company talking to Cloé, without asking for contacts.**
+   *Has:* people found on the web are `contact` facts, never addressees; `colleague_ask`;
+   the invitation's "bring a colleague". See open question 32: Cloé only writes to people
+   who said yes. LinkedIn later, as a person-in-the-loop work order (decided 2026-10-08).
+7. **Connect European research to TOS members, translated from scientist to textile or
+   fashion designer.** *Has:* library cards, the 25 topics, `cloe match`, `cloe draft`.
+   *Missing:* the NewTexEco themes as data (open question 33), and a card field or
+   compose step that restates a finding in the trade's words.
+8. **Recommend partnerships:** track which schools and partner companies each piece of
+   research belongs to. *Has:* `cloe match` proposes company ↔ company introductions and
+   `intro` writes them once both said yes. *Missing:* organisations outside the network
+   (a school, a project partner) as someone Cloé can point to.
+9. **It should feel organic:** they talk to Cloé and the team matchmakes. That is
+   `cloe orchestrate` plus Sprint 6's chat agent; the tone is tone.md's.
+
+Suggested order: (a) cohorts + the TELL check for the core companies, (b) company ↔
+project links and partner organisations, (c) the `sensitive` flag, (d) themes and the
+plain-language restatement, then Sprint 5 (sending). `tell.newtexeco.nl` is blocked from
+cloud sessions (CONTEXT §G), so the live TELL check runs on the MacBook.
 
 ## Done
 
+- 2026-12-03 (sprint 4, the rest): migration 11 (`match.format`; `message.ref`,
+  `other_person_id`, `tone_json`, `tone_sha256`).
+  - **`matching.py`, `cloe match`:** candidates per company = library documents
+    (`library.search` over its open needs and facts, with and without its tier) plus other
+    companies whose `does` / `makes` / `has_data` facts share words with its needs. Code
+    score: text match 0.7, tier 0.2, published in the last three years 0.1; ten best. One
+    `Claude.extract(MatchJudgement)` per company over one untrusted block. `store_picks`
+    keeps a pick only if its id was offered, it is picked once, scores at least
+    `--min-score` (0.6), and its rationale (links stripped, 40 words) is not
+    instruction-like. `cloe match [--company] [--min-score] [--limit] [--engine]`, `cloe
+    match list|approve|reject <ids>`, `cloe match agreed <id> <email> --evidence …`.
+    Approving a company match proposes the other direction too.
+  - **`tonecheck.py`, `cloe tone-check <ids>|--all`, `cloe tone-report`:** the reader's
+    system prompt is tone.md §2, §4, §5, §6, §7 verbatim (`rubric()`); its only input is
+    the draft, wrapped. It answers nine rules true or false (`ToneJudgement`); code answers
+    ten more (`code_rules`: length, subject, fixed strings, "(AI)" beside the sign-off, not
+    as Chloe, banned words, exclamation marks, emoji, language, first-SMS disclosure). Any
+    *no* blocks a draft or an approved message and names the rule; a sent one is only
+    scored. The result is stored with the hash of the content it was made on.
+    `tone-report`: last 20 sent, mean, rule missed most, three lowest, "raise with Chloe"
+    below 0.9 or a rule missed more than twice. `cloe draft` runs the check on each new
+    draft when a reader is there (API or stand-in).
+  - **Formats** (`compose.FORMATS`, `spec()`): `email_first` and `sms` (one approved
+    document match each; `data_drop` now prefers an approved match and falls back to its
+    inline match), `email_reply` (80 words; answers a recorded inbound message with the
+    team's `--note`; outside the 14-day cap), `intro` (100 words; one message row with
+    `other_person_id`), `digest` (250 words; 3 to 5 approved `digest_item` matches),
+    `colleague_ask` (code fails a draft that names the other person; `sent` sets the link
+    to `asked`), `colleague_intro` (only a `connected` link). SMS: the fixed tail from
+    tone.md §6 is appended, 240 characters for a first SMS and 300 after, "AI" required in
+    a first one. `cloe draft <format> [--match] [--reply-to --note]`, also `cloe draft
+    <match id> --format <format>`; `cloe drafts received <email> --file …`; `cloe
+    colleague list|answer`; `cloe drafts sent --via email|whatsapp|imessage|sms`.
+  - **Work-order twins:** `NNN-match-batch.md` and `NNN-tone-check.md` (inputs in
+    git-ignored `.private.md` / `.private.json`, 0600), ingested by `cloe workorder
+    ingest`. A tone result counts only for a draft whose text is unchanged.
+  - **Guard:** a draft is not written when the security marker is in what Cloé knows about
+    the person (`compose.compose`).
+
+  **Definition of Done** (`CLOE_FAKE=1`, scratch DB, fixtures): `uv run pytest -q` → `397
+  passed, 2 skipped`; ruff clean. `cloe match --company example.nl` → `1 companies judged:
+  3 matches proposed, 0 below 0.6, 0 dropped by the checks`; `cloe match list` → `#1
+  proposed 0.90 email_first Voorbeeld Weverij B.V. ← document: Circular & Sustainable
+  Textiles & Clothing`; `cloe draft 1 --format email_first --person <anna>` → `1 drafts
+  ready, 0 blocked`; `cloe tone-check 1` → `OK   #1 tone 1.0`; without a key, `cloe
+  tone-check` and `cloe match` each write a work order. With `--lang nl` the stand-in
+  draft is blocked for language: the stand-in copies the English card text, so that is
+  the check working, not a Dutch draft passing.
+  **Differences from sprint.md:** `cloe drafts list` stands in for `cloe outbox list`
+  (Sprint 5); the tone check does not gate `approve`, it warns (see Decisions); "FTS over
+  facts" is a word overlap in Python (no facts index, 11 migrations in); `email_first`
+  takes a match, the DoD's `--lang nl` works but the stand-in fails it as said above.
+  **Hand-off (which tone rules the model check gets wrong): not measured.** There is no
+  API key in the cloud, and the stand-in agrees with the fixtures by construction. To
+  measure: on the MacBook run `cloe tone-check --all` on real drafts and compare the
+  blocked rules with Chloe's own verdicts; `tests/test_tonecheck.py` has the golden and
+  anti-example set to start from.
+  **Not verified on real data:** everything above ran on fixtures only.
 - 2026-11-19 (keychain): the MacBook is installed (`~/Clo-.ai`, `~/MDPP_Website`; `cloe
   doctor` OK, 356 tests passed there on Python 3.12.16). The team asked for settings in
   the macOS Keychain. `keychain.py`: one generic-password item per setting, service
@@ -643,6 +743,35 @@ progress) `sms`, `email_first`, `email_reply`, `intro`,
   `ingest_research(conn, number, result, strict_number=)`, `ResearchOrderResult`,
   `open_research_order`; `fetch.Fetcher.fetch(url, headers=None)`; migration 6.
 
+- **Sprint 4, the rest (2026-12-03):**
+  - *Formats live on the match.* The judge picks `sms | email_first | data_drop | intro |
+    digest_item`; code overrides a format that doesn't fit the candidate (a company is
+    always `intro`). One match makes one message to one person.
+  - *The tone check warns at approval; it does not gate it.* Chloe sends by hand and reads
+    every draft, and on the MacBook the check is a second work order. The hard gate ("tone
+    check passed on this content hash") belongs to Sprint 5's `outbox.send`, which has
+    `message.tone_sha256` to check against.
+  - *An introduction* needs both directions approved and, per side, a fact of kind `other`
+    `agreed_to_intro companies:<a>+<b> person:<id>` (ids only; written by `cloe match
+    agreed` until the inbox does it). Its message row belongs to the first person, with
+    the second in `other_person_id`; forgetting either deletes it. Its matches stay
+    `approved`.
+  - *Replies before the inbox exists:* `cloe drafts received` records what Chloe got
+    (`message.direction = in`, scrubbed, flagged if instruction-like). The writer sees at
+    most 600 characters of an unflagged message and the team's note; a flagged one is
+    never shown to it.
+  - *Colleague answers* are recorded by hand (`cloe colleague answer`) until the inbox.
+  - *iMessage (team, 2026-12-03):* no model gets a send tool, the iMessage plugin
+    included. Chloe may send an approved draft by iMessage herself and record `--via
+    imessage`. A real iMessage channel is a Sprint 5 decision (open question 34).
+  - *Interfaces:* `matching.candidates / context / run / store_picks / decide /
+    record_agreed / intro_people / standin_judgement`; `tonecheck.rubric / system_prompt /
+    code_rules / combine / check / apply / stored / unchecked / report / golden_examples /
+    standin_judgement`; `compose.spec / sms_tail / banned_in / target_meta /
+    target_from_meta / record_inbound / colleague_links / colleague_answer`;
+    `workorders.write_match_order / ingest_match_order / write_tone_order /
+    ingest_tone_order`. FakeClaude keys: `MatchJudgement`, `ToneJudgement`.
+
 ## Open questions for Chloe / the team
 
 1. Chloe's name as she writes it (Chloe / Chloé / Cloé), surname, role, OK to have the AI
@@ -731,3 +860,28 @@ progress) `sms`, `email_first`, `email_reply`, `intro`,
 30. **MacBook:** run `uv run cloe secrets move` once and confirm `uv run cloe doctor`
     shows "macOS Keychain: N settings there" (the Keychain code was tested with a stand-in
     only). If macOS asks to allow access, choose Always Allow.
+31. **Cohorts (team):** which companies are *core* (alpha) and which are *adjunct partners*
+    (beta)? Is it TELL's `affiliations` table (`newtexeco2026`, `newtexeco2023`), which the
+    public export doesn't carry, or a list the team keeps? A file of domains or KvK
+    numbers per cohort is enough to start.
+32. **Writing to people who didn't register (team, with privacy@space13.to):** the brief
+    wants more people per company talking to Cloé, and all 11,000+ TELL companies
+    contacted in production. Today Cloé only writes to a person with a recorded yes, and
+    people found on the web are never addressees. Dutch law asks for consent before email
+    to a person; a company's general address is treated differently. Decide the basis for
+    the production wave before it is built: general addresses only, an opt-in route (the
+    join form), or Chloe's own first contact.
+33. **Themes (team):** the NewTexEco themes and the themes found in European research, as a
+    list or file. `library.TAXONOMY` (25 topics) is Cloé's own best guess (question 14).
+34. **iMessage / WhatsApp / SMS (before Sprint 5):** which one is the second channel next
+    to email? Each needs a phone number and a consent field on the join form (question 4).
+35. **Adverse information about people:** court decisions and insolvencies of a *company*
+    can be kept, flagged and unused. For a natural person (a sole trader, a named
+    director) that is data about a person's legal troubles, which the privacy statement
+    and the law treat far more strictly. Proposed rule: keep it for companies only, never
+    for people. Team and privacy owner to confirm.
+36. **Chloe:** the tone check adds a second step before approving (`cloe tone-check
+    --all`, a work order on the MacBook). Should approval refuse an unchecked draft, or is
+    the warning enough until Sprint 5?
+37. **MacBook:** run the tone check on real drafts and tell the next session which rules
+    it blocks wrongly (the Sprint 4 hand-off that could not be measured in the cloud).

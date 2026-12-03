@@ -1,8 +1,10 @@
-"""Shared fixtures: the local http.server from test_fetch, for the crawl tests too, and a
+"""Shared fixtures: the local http.server from test_fetch, for the crawl tests too, the
+network database of test_compose (`conn`, `settings`, `env`) for the Sprint 4 tests, and a
 work-order folder per test (without an API key the default engine writes work orders, and
 none may land in the repository's docs/workorders)."""
 
 import pytest
+from test_compose import conn, env, settings  # noqa: F401
 from test_fetch import routes, server  # noqa: F401
 
 from cloe import workorders

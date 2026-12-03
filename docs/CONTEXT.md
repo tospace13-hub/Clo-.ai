@@ -157,6 +157,7 @@ tell_match, team_notes
 
 `m-dpp.nl`, `news.byborre.com`, `thenextcartel.com`, `www.byborre.com`, `space13.to`,
 `www.space13.to` returned "blocked by the network egress proxy" (re-tested 2026-10-08).
+`tell.newtexeco.nl` is blocked too (proxy 403 on 2026-12-03, export and home page).
 On 2026-10-09 the Sprint 2 session also found `cordis.europa.eu`, `ec.europa.eu` (where
 CORDIS deliverables download from), `zenodo.org` and `data.europa.eu` blocked (proxy 403).
 The research-library sources are therefore MacBook-only until the environment allows them.

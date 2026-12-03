@@ -243,9 +243,8 @@ def unchecked(conn: sqlite3.Connection, statuses: tuple[str, ...] = ("draft", "a
 
 # -- the stand-in (CLOE_FAKE=1 and tests) ---------------------------------------------
 
-_WARMUP = re.compile(r"(?i)^\W*(?:hi there|hello there|hoi\W|hallo\W)?[^.?!]{0,40}"
-                     r"(?:\bhope\b|\bhoop\b|finds you well|how are you|hoe gaat het|"
-                     r"my name is|mijn naam is|so excited)")
+_WARMUP = re.compile(r"(?i)\bhope\b|\bhoop\b|finds you well|how are you|hoe gaat het|"
+                     r"my name is|mijn naam is|so excited")
 _URGENT = re.compile(r"(?i)only this week|last chance|don'?t miss|act now|hurry|"
                      r"alleen deze week|laatste kans|mis het niet|nog maar")
 _UNSOURCED = re.compile(r"(?i)studies show|research shows|experts say|onderzoek toont aan|"
@@ -262,7 +261,7 @@ def standin_judgement(content: Any) -> dict[str, Any]:
         "".join(b.get("text", "") for b in content if isinstance(b, dict))
     body = text.split("\n\n", 1)[1] if "\n\n" in text else text
     checks = {
-        "r2_1": not _WARMUP.search(body.lstrip()),
+        "r2_1": not _WARMUP.search(body.lstrip()[:90]),   # a warm-up opens the message
         "r2_2": body.count("?") <= 2,
         "r2_3": not _UNSOURCED.search(body),
         "r2_4": body.count("!") <= 1 and not compose.has_emoji(body)

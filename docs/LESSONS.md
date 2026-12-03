@@ -75,3 +75,8 @@ environment's network policy (and, since 2026-10-09, `cordis.europa.eu`, `ec.eur
 address check), so it can't use the cloud proxy even for allowed hosts. Fetch them on the MacBook (work order) or ask an environment
 owner to allow the domains. Don't burn turns retrying; test scrapers against committed
 fixtures.
+
+## 2026-12-03 — A check piped into `tail` always "passes"
+
+`ruff check … | tail -1 && git commit` committed with 14 lint errors, because a pipe's exit
+code is `tail`'s. Run the check on its own line and read it before the commit.

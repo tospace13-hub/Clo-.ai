@@ -412,10 +412,14 @@ uv run cloe profile example.nl                                # shows merged fac
 > **Monday scope (team, 2026-11-19), built:** `cloe draft welcome|invite|data_drop`
 > (API, stand-in and work-order engines) with tone.md enforced in code, consent and
 > 14-day gates, and `cloe drafts list|show|review|approve|sent|reject`. Chloe sends by hand
-> and records it. **Still open in this sprint:** `cloe match` as its own step (data_drop
-> matches inline for now), the model tone check (`tonecheck.py`, `tone-check`,
-> `tone-report`), the formats `sms`, `email_reply`, `intro`, `digest`, `colleague_ask` and
-> `colleague_intro`, and the hand-off on which tone rules the model check misses.
+> and records it.
+>
+> **The rest, built 2026-12-03:** `cloe match` (+ `list|approve|reject|agreed`), the model
+> tone check (`tonecheck.py`, `cloe tone-check`, `cloe tone-report`), and the formats
+> `email_first`, `sms`, `email_reply`, `intro`, `digest`, `colleague_ask`,
+> `colleague_intro`, each with a work-order twin. Differences from the text below are in
+> STATE.md "Done". The hand-off on which rules the model check misses is **not measured**
+> (no API key in the cloud); STATE.md says how to measure it.
 
 **Goal:** `cloe match` proposes what to bring to whom; `cloe draft` writes it in Cloé's
 voice, in the right format, and the tone check blocks drift.

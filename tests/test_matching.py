@@ -4,7 +4,7 @@ decisions, introductions only after both said yes, and the work-order twin."""
 import json
 
 import pytest
-from test_compose import CANARY, FIXTURES, conn, env, settings  # noqa: F401
+from test_compose import CANARY, FIXTURES
 
 from cloe import cli, compose, llm, matching, people, workorders
 
@@ -74,7 +74,7 @@ def intro_pair(conn):
 
 
 def test_intro_needs_both_directions_and_both_yeses(conn, settings):
-    a, b, mid = intro_pair(conn)
+    _, b, mid = intro_pair(conn)
     with pytest.raises(ValueError, match="both directions"):
         compose.targets(conn, settings, "intro", match_id=mid)
     note = matching.decide(conn, mid, True)
