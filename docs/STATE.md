@@ -12,6 +12,7 @@ Work order 001 (MacBook, narrowed) still asks for three real CORDIS results page
 
 ## Round log (newest first)
 
+- 2026-12-03 · sprint 4 (the rest) · started — match step, model tone check, other formats.
 - 2026-12-03 · status check · finished — read-only look at what is next; nothing changed.
   364 tests pass (the cloud needs `uv sync --all-extras` first, or 34 tests fail or error).
 - 2026-11-19 · keychain · finished — settings and secrets can live in the macOS Keychain
@@ -83,7 +84,9 @@ habits that earned it, so later rounds repeat them. Newest first.
 
 ## In progress
 
-(none — Sprint 4's Monday scope is done; the rest of Sprint 4 is listed in sprint.md.)
+Sprint 4, the rest. Steps: (1) `matching.py` + `cloe match` — in progress; (2) `tonecheck.py`
++ `tone-check` / `tone-report`; (3) formats `sms`, `email_first`, `email_reply`, `intro`,
+`digest`, `colleague_ask`, `colleague_intro`; (4) Definition of Done + hand-off.
 
 ## Done
 
