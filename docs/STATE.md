@@ -13,6 +13,9 @@ Work order 001 (MacBook, narrowed) still asks for three real CORDIS results page
 
 ## Round log (newest first)
 
+- 2026-12-08 · planning · finished — Sprint R added (strategy roadmap for
+  space13.to/strategies/): spec in `sprint.md`, contract in the website repo's
+  `_tools/roadmap/README.md` (branch `claude/strategy-map`). No code changed.
 - 2026-12-03 · MacBook · the M-DPP checkout is `~/Projects/MDPP_Website` on this machine
   (`CLOE_MDPP_DIR`); MACBOOK.md updated.
 - 2026-12-03 · MacBook · first real data: join form (3 responses), TELL export (11,188
@@ -138,6 +141,12 @@ What the team asked for, in their order, and what Cloé already has for it.
    (a school, a project partner) as someone Cloé can point to.
 9. **It should feel organic:** they talk to Cloé and the team matchmakes. That is
    `cloe orchestrate` plus Sprint 6's chat agent; the tone is tone.md's.
+
+10. **Pre-populate the strategy roadmap** (2026-12-08): for each of the 50 Loopholes
+    strategies on space13.to/strategies/, which Dutch organisations already do it, from
+    TELL and the research library, team-approved before publication. Spec: Sprint R in
+    `sprint.md`. *Has:* TELL facts, library, the proposal/approve pattern of
+    `orchestrate`. *Missing:* everything in Sprint R.
 
 Suggested order: (a) cohorts + the TELL check for the core companies, (b) company ↔
 project links and partner organisations, (c) the `sensitive` flag, (d) themes and the
@@ -917,3 +926,12 @@ cloud sessions (CONTEXT §G), so the live TELL check runs on the MacBook.
     download chosen deliverables by hand, or ask the EC whether the download address may
     be fetched. For the next session: skip the `10.3030/` DOI in `parse_results`, and
     accept a repeated octet-stream header when the bytes start with `%PDF-`.
+41. **Naming organisations publicly (Sprint R).** The strategy map will say, on a public
+    site, that a named company "already does" a strategy. Decide: publish on public
+    evidence plus team approval alone, or tell each company first (and with which
+    cohort: core companies only at first?). Also whether CLICKNL sign-off covers updates
+    to the page or only its first publication.
+42. **Who approves roadmap entries (Sprint R)?** Chloe, Troy, or the WP lead whose package
+    the strategy touches. The export records the approver's name.
+43. **Sprint R's place in the order.** It reuses the TELL check of brief item 2; run it
+    after (a) cohorts + TELL check, or earlier for the core companies only?

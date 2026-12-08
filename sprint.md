@@ -634,6 +634,55 @@ items and their owners.
 
 ---
 
+## Sprint R — Strategy roadmap: who already does each Loopholes strategy
+
+**Why.** space13.to/strategies/ maps the 50 Loopholes strategies (CC BY 4.0). Each card has
+an "Already doing this in the Netherlands" slot, read from the website repo's
+`assets/data/roadmap.json`. Cloé fills that slot: she proposes organisations, the team
+approves, and only approved entries are exported. This is the baseline the TOS13 roadmap
+starts from: which strategies the Dutch sector already practises, where, and by whom.
+
+**Inputs (all existing).** Company facts from TELL (product category, tier, keywords:
+`SCRAPED`, wrap before any model reads them), research findings (`cloe research`), the
+library (projects and cards, FTS5), and the strategy list itself: copy
+`tos13website/assets/data/strategies.json` into `docs/strategies.json` (ids, names,
+descriptions; the site's file is the source, keep the ids).
+
+**Contract (fixed by the website, do not change it here).** `tos13website/_tools/roadmap/README.md`:
+per strategy id a list of `{name, kind, region, what, evidence[{url,title}], tell_id,
+source, approved_by, approved_at}`; `kind` in company/school/research/government/ngo/network;
+`what` one checkable sentence; at least one public `https://` evidence link; never people,
+contact details, or `sensitive` / `instruction_like` facts.
+
+**Build.**
+1. `strategy` table loaded from `docs/strategies.json`; `roadmap_candidate(id, strategy_id,
+   company_id NULL, org_name, kind, region, what, evidence_json, source, score, status
+   [proposed|approved|rejected], decided_by, decided_at, reason)`. Migration + tests.
+2. `cloe roadmap candidates <id|--all>`: cheap first pass in code, no model. Each strategy
+   gets search terms (its name, a hand-kept synonym list in Dutch and English, and the
+   library TAXONOMY slugs it maps to). Rank companies by TELL keyword / category hits and
+   `does` facts, and projects by FTS5. Keep the top N per strategy (default 15).
+3. `cloe roadmap judge <id|--all>`: the model reads one strategy card plus each candidate's
+   wrapped evidence and returns, per candidate, `{does_it: yes|no|unclear, what, evidence
+   urls taken only from the input}` (Pydantic, structured output). URLs not present in
+   the input are dropped in code. `yes` becomes `proposed`; the rest are kept as rejected
+   with the reason. Work-order twin for the MacBook (`--engine workorder`), as for
+   `orchestrate propose`.
+4. `cloe roadmap review <id>` / `approve <cid>` / `reject <cid> --reason`: a named person
+   decides. Nothing is exported without `approved`.
+5. `cloe roadmap export --to <tos13website>/assets/data/roadmap.json`: approved rows only,
+   validated against the contract (same Pydantic model as the judge's output), sorted,
+   `updated` set to today. Then a person opens a pull request on the website.
+6. Tests: fixtures only, `FakeClaude`; an injection string in a TELL keyword must not reach
+   `what`; an invented URL is dropped; a `sensitive` fact never reaches the judge.
+
+**Run order on the MacBook.** `candidates --all` → `judge --all --engine workorder` (one
+work order per 5 strategies) → team review in batches → `export` → PR. `tell.newtexeco.nl`
+is blocked from cloud sessions; use the TELL export already ingested.
+
+**Not in scope.** Writing to companies about it (that is Sprint 4/5's outbox), live web
+research per candidate (use what `cloe research` already stored; add later if thin).
+
 ## Backlog (not scheduled — propose in STATE.md if a sprint needs one)
 
 - Google Sheet live read for the join form (service account, read-only) instead of exports.
